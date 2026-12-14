@@ -89,8 +89,12 @@ def _current_protectors(path):
 
 
 def _read_start(path, length):
-    with open(path, 'rb') as handle:
-        return handle.read(length)
+    try:
+        with open(path, 'rb') as handle:
+            return handle.read(length)
+    except OSError as ex:
+        logfunc(f'Screen Lock Type: could not read {path}: {ex}')
+        return None
 
 
 def _lock_type(path):
